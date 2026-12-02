@@ -1,0 +1,174 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="WebBanSach.Site1" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>BOOKSTORE</title>
+    <link rel="stylesheet" href="Style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- 🟩 HEADER -->
+        <header class="header">
+            <div class="header-container">
+                <div class="logo">
+                    <a href="TrangChu.aspx">
+                        <img src="Image/Logo.jpg" alt="Logo" />
+                    </a>
+                    <span class="logo-text">BOOKSTORE</span>
+                </div>
+
+              
+              <div class="search">
+                    <asp:TextBox ID="txtSearch" runat="server" placeholder="Tìm kiếm sản phẩm..." CssClass="search-box" />
+                      <asp:Button ID="btnSearch" runat="server" Text="Tìm kiếm" OnClick="btnSearch_Click" CssClass="btn-search" />
+                </div>
+
+                <!-- 🔹 Vùng người dùng -->
+                           <div class="user-section">
+                <asp:HyperLink ID="lnkDangNhap" runat="server" NavigateUrl="TrangDangNhap.aspx" CssClass="auth-btn">
+                    <i class="fas fa-user"></i> Đăng nhập
+                </asp:HyperLink>
+
+                <asp:HyperLink ID="lnkDangKy" runat="server" NavigateUrl="TrangDangKy.aspx" CssClass="auth-btn">
+                    <i class="fas fa-user-plus"></i> Đăng ký
+                </asp:HyperLink>
+
+                <!-- 🔹 Khi đã đăng nhập -->
+               <asp:Panel ID="pnlDaDangNhap" runat="server" Visible="false" CssClass="user-info">
+                  <asp:Label ID="lblChao" runat="server" CssClass="welcome-text"></asp:Label>
+                <asp:LinkButton ID="btnDangXuat" runat="server" Text="Đăng xuất" CssClass="logout-btn" OnClick="btnDangXuat_Click" />
+                 </asp:Panel>
+
+
+                <!-- 🔹 Giỏ hàng -->
+                <asp:HyperLink ID="lnkGioHang" runat="server" NavigateUrl="GioHang.aspx" CssClass="auth-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    (<asp:Label ID="lblSoLuongGioHang" runat="server" Text="0"></asp:Label>)
+                </asp:HyperLink>
+            </div>
+
+
+            </div>
+        </header>
+
+        
+   <!-- 🔹 MENU CHUNG CHO TOÀN TRANG KO PHẢI TRANG CHỦ -->
+<% if (!Page.AppRelativeVirtualPath.Equals("~/TrangChu.aspx", StringComparison.OrdinalIgnoreCase)) { %>
+   <nav id="menu" runat="server" class="menu">
+        <ul>
+            <!-- Dropdown hiển thị trên các trang khác -->
+            <li class="dropdown">
+                <a href="#">☰ DANH MỤC SẢN PHẨM</a>
+                <ul class="dropdown-menu">
+                  <li><a href="TrangDanhSach.aspx?danhmuc=Sách Kinh Tế">📊 Sách Kinh Tế</a></li>
+            <li><a href="TrangDanhSach.aspx?danhmuc=Sách Văn Học">📖 Sách Văn Học</a></li>
+            <li><a href="TrangDanhSach.aspx?danhmuc=Sách Thiếu Nhi">👧 Sách Thiếu Nhi</a></li>
+            <li><a href="TrangDanhSach.aspx?danhmuc=Kỹ Năng Sống">💡 Kỹ Năng Sống</a></li>
+            
+            <li><a href="TrangDanhSach.aspx?danhmuc=Sách Ngoại Ngữ">🌏 Sách Ngoại Ngữ</a></li>
+            
+            <li><a href="TrangDanhSach.aspx?danhmuc=Tiểu Thuyết">📘 Tiểu Thuyết</a></li>
+            <li><a href="TrangDanhSach.aspx?danhmuc=Giáo Khoa - Giáo Trình">📚 Giáo Khoa - Giáo Trình</a></li>
+            <li><a href="TrangDanhSach.aspx?danhmuc=Tâm Lý - Hôn Nhân">💕 Tâm Lý - Hôn Nhân</a></li>
+            <li><a href="TrangDanhSach.aspx?danhmuc=Sách Khuyến Mãi">🎁 Sách Khuyến Mãi</a></li>
+            
+            <li><a href="TrangDanhSach.aspx?danhmuc=Sách Mới">🆕 Sách Mới</a></li>
+            <li><a href="TrangDanhSach.aspx?danhmuc=Review Sách">⭐ Review Sách</a></li>
+                </ul>
+            </li>
+
+            <li><a href="TrangChu.aspx">Trang chủ</a></li>
+            <li><a href="GioiThieu.aspx">Giới thiệu</a></li>
+            <li><a href="TinTuc.aspx">Tin tức</a></li>
+            <li><a href="LienHe.aspx">Liên hệ</a></li>
+        </ul>
+    </nav>
+<% } %>
+
+
+       
+        <!-- 🟨 NỘI DUNG TRANG CON -->
+        <main class="main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <!-- 🟥 FOOTER -->
+        <footer>
+        <div class="footer-info">
+            <div class="footer-container info-grid">
+                <div class="footer-col">
+                    <h4>VỀ CÔNG TY</h4>
+                    <ul>
+                        <li><a href="https://hou.edu.vn/">Giới thiệu công ty</a></li>
+                        <li><a href="https://hou.edu.vn/">Tuyển dụng</a></li>
+                        <li><a href="https://hou.edu.vn/">Chương trình đại lý</a></li>
+                        <li><a href="https://hou.edu.vn/">Chính sách bảo mật</a></li>
+                        <li><a href="https://hou.edu.vn/">Chính sách đổi trả</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>TRỢ GIÚP</h4>
+                    <ul>
+                        <li><a href="https://hou.edu.vn/">Quy định sử dụng</a></li>
+                        <li><a href="https://hou.edu.vn/">Hướng dẫn mua hàng</a></li>
+                        <li><a href="https://hou.edu.vn/">Phương thức thanh toán</a></li>
+                        <li><a href="https://hou.edu.vn/">Phương thức vận chuyển</a></li>
+                        <li><a href="https://hou.edu.vn/">Ứng dụng đọc ebook</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>TIN TỨC SÁCH</h4>
+                    <ul>
+                        <li><a href="https://hou.edu.vn/">Tin tức</a></li>
+                        <li><a href="https://hou.edu.vn/">Hướng dẫn</a></li>
+                        <li><a href="https://hou.edu.vn/">Chân dung</a></li>
+                        <li><a href="https://hou.edu.vn/">Điểm sách</a></li>
+                        <li><a href="https://hou.edu.vn/">Phê bình</a></li>
+                    </ul>
+                </div>
+                
+              <div class="footer-col">
+  <div class="footer-logos-row">
+    <div class="logo-group">
+        <h4>CHẤP NHẬN THANH TOÁN</h4>
+        <img src="Image/thanhtoan.jpg" alt="Visa, Master, JCB, ATM...">
+    </div>
+    <div class="logo-group">
+        <h4>ĐỐI TÁC BÁN HÀNG</h4>
+        <img src="Image/doitacbanhang.jpg" alt="Lazada, Shopee, Tiki, TikTok...">
+    </div>
+</div>
+</div>
+     <div class="footer-col">
+      <div class="footer-logos-row">
+      <div class="logo-group">
+        <h4>ĐỐI TÁC VẬN CHUYỂN</h4>
+        <img src="Image/doitacvanchuyen.jpg" alt="VNPost, Giao Hàng Nhanh, DHL...">
+    </div>
+</div>
+</div>
+        </div>
+            </div>
+
+        <div class="footer-bottom">
+            <div class="footer-container company-info">
+                <div class="bocongthuong-logo">
+                    <img src="Image/bocongthuong.jpg" alt="Đã Thông Báo Bộ Công Thương">
+                </div>
+                <div class="company-details">
+                    <p><strong>CÔNG TY CỔ PHẦN THƯƠNG MẠI DỊCH VỤ MÊ KÔNG COM</strong></p>
+                    <p>Địa chỉ: 532 Lũy Bán Bích, Phường Tân Phú, TP. Hồ Chí Minh. MST: 0303685027 do Sở Kế Hoạch và Đầu Tư TP.HCM cấp ngày 10/03/2011.</p>
+                    <p>Tel: 1111111111 - Email: <a href="https://hou.edu.vn/">hou@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+      
+    </form>
+</body>
+</html>
